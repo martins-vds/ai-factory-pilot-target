@@ -187,3 +187,13 @@ The admin cargo-details URL is provisionally `/admin/cargo/<tracking_id>/` so AM
 Rewrite each one to check the outcome through a public entry point (the command, the use case, the HTTP client) instead of patching the project's own functions or reading private names (ADR-0064). Where a line is a genuine boundary seam (randomness, the clock, a simulated crash or I/O failure that can't be reached otherwise), keep it and end it with `# afs: allow-mock <why>`; the reason is reviewed.
 
 **Behaviour doesn't change.** Change production code only to expose a clean seam a test needs, and say why in your return's `notes`. Every rewritten test must still fail if the behaviour it covers breaks. When you finish, `python .migration/harness/tools/afs-test-health` must list none of these lines (an exempted line with a reason is fine).
+
+## REF-20261202-BOOKING: Move src/cargotracker/booking/interfaces/wizard/views.py's private helpers into their own module, preserving behaviour
+
+**Role:** `afs-migrator`, ticket `REF-20261202-BOOKING`: **restructure `src/cargotracker/booking/interfaces/wizard/views.py` without changing what it does** (ADR-0072, a periodic refactor of the `booking` slice).
+
+`src/cargotracker/booking/interfaces/wizard/views.py` keeps 6 private helpers: `_preferred_location`, `_deadline_state`, `_origin_step`, `_destination_step`, `_deadline_context`, `_deadline_step`. Move them into a new module in `src/cargotracker/booking/interfaces/wizard/`, as public functions named for what they do, and have the code that used them import them from there. Every page, response, command output and stored value stays exactly as it is.
+
+**Tests are the safety net, not part of the job.** Change an existing test only if the restructuring itself makes it fail, and for every test you change say why in your return's `notes`. Don't keep aliases or wrappers so the old private names still work. The tests you had to change are this ticket's measurement: each one knows how the code is built, not what it does.
+
+Load `afs-migration-contract` and run `afs-setup-check` first. Run every gate through `afs-run`: build, behaviour, spec, idiom, CRAP, mutation on the changed code, regression. Commit your return `.migration/returns/REF-20261202-BOOKING.afs-migrator.yaml`, or a handoff.

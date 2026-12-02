@@ -193,3 +193,25 @@ tickets:
   - src/cargotracker/pathfinder/
   capabilities: []
   blocked_by: []
+- id: REF-20261202-BOOKING
+  title: Move src/cargotracker/booking/interfaces/wizard/views.py's private helpers into their own module, preserving behaviour
+  role: afs-migrator
+  specialty: null
+  files:
+  - src/cargotracker/booking/interfaces/wizard/
+  - tests/booking/application/test_registration.py
+  - tests/booking/application/test_routing.py
+  - tests/booking/application/test_specification.py
+  - tests/booking/interfaces/test_cargo_details.py
+  - tests/booking/interfaces/test_dashboard.py
+  - tests/booking/interfaces/test_dialogs.py
+  - tests/booking/interfaces/test_route_selection.py
+  - tests/booking/interfaces/test_wizard.py
+  - tests/booking/test_urls.py
+  - tests/characterization/booking/
+  - tests/pathfinder/
+  - tests/pathfinder/test_api.py
+  - tests/test_htmx_errors.py
+  capabilities: []
+  blocked_by: []
+  refactor: true
