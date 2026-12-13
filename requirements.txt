@@ -1,4 +1,4 @@
-Django==5.2.18
+Django==5.2.20
 django-htmx==1.29.0
 psycopg[binary]==3.3.6
 pytailwindcss==0.4.2
